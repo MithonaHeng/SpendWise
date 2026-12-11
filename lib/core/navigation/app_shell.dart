@@ -33,9 +33,6 @@ class _AppShellState extends State<AppShell> {
           _onTap(context, index);
         },
 
-        // backgroundColor: colors.surface,
-        // elevation: 0,
-        // height: 70,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
 
         destinations: [

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:spendwise/app/app_router.dart';
+import 'package:spendwise/core/storage/app_storage.dart';
 
 import 'package:spendwise/core/theme/app_colors.dart';
 
@@ -18,13 +20,16 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _initializeApp() async {
-    // Run startup checks here:
-    // Authentication, local database, storage, etc.
-
     await Future.delayed(const Duration(seconds: 2));
 
-    if (!mounted) return;
-    context.go('/dashboard');
+    final onboardingCompleted = await AppStorage.isOnboardingCompleted();
+
+    final authenticated = await AppStorage.isAuthenticated();
+
+    appRouterNotifier.initialize(
+      onboardingCompleted: onboardingCompleted,
+      authenticated: authenticated,
+    );
   }
 
   @override
@@ -147,5 +152,16 @@ class _SplashScreenState extends State<SplashScreen> {
         ),
       ),
     );
+  }
+
+  Future<bool> loadOnboardingStatus() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool('onboarding_completed') ?? false;
+  }
+
+  Future<bool> checkAuthentication() async {
+    // Simulate an authentication check. Replace with real logic.
+    await Future.delayed(const Duration(milliseconds: 200));
+    return false; // Assume user is not authenticated for this example.
   }
 }

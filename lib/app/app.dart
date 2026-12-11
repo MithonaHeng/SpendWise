@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:spendwise/core/theme/app_theme.dart';
 import 'package:spendwise/core/theme/theme_mode_provider.dart';
-import 'package:spendwise/app/router.dart';
+import 'package:spendwise/app/app_router.dart';
 
 class SpendWiseApp extends ConsumerWidget {
   const SpendWiseApp({super.key});
